@@ -1,0 +1,12 @@
+#!/bin/bash
+# Quick memory storage
+# Usage: remember "content to remember"
+
+API_KEY="${MEMOS_API_KEY:-mpg-0p+LqKXvQpsV3VmYPMl4Qz4sqvGemqIYR/d2ioaA}"
+USER_ID="${MEMOS_USER_ID:-rickyeacc}"
+
+curl -s -X POST \
+  "https://memos.memtensor.cn/api/openmem/v1/add/message" \
+  -H "Authorization: Token $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d "{\"user_id\":\"$USER_ID\",\"conversation_id\":\"cli\",\"messages\":[{\"role\":\"user\",\"content\":\"$1\"}]}" | python3 -c "import sys,json; d=json.load(sys.stdin); print('✅ Stored' if d.get('code')==0 else '❌ Failed')"
