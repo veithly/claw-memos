@@ -1,40 +1,50 @@
 # 🧠 claw-memos
 
-MemOS integration for OpenClaw with simple scripts.
+MemOS long-term memory for OpenClaw. **可以直接将整个 repo 丢给 OpenClaw 安装！**
 
 ## Install
 
 ```bash
 git clone https://github.com/veithly/claw-memos.git
-cd claw-memos/skills/memos
 ```
 
-## Usage
+**Or give repo URL to OpenClaw → It will auto-install!**
 
-### Store Memory
+## Quick Start
 
 ```bash
-./scripts/remember "User prefers concise answers"
+# Store memory
+./skills/memos/scripts/remember "User prefers concise answers"
+
+# Search memory
+./skills/memos/scripts/recall "communication preferences"
 ```
 
-### Search Memory
+## Scripts
 
-```bash
-./scripts/recall "communication preferences"
-```
+| Script | Usage |
+|--------|-------|
+| `scripts/remember "content"` | Store a memory |
+| `scripts/recall "query"` | Search memories |
 
-## OpenClaw Integration
-
-Copy to your skills:
-```bash
-cp -r skills/memos /home/google/clawd/skills/
-```
-
-## Config (Optional)
+## Environment (Optional)
 
 ```bash
 export MEMOS_API_KEY="your-key"
 export MEMOS_USER_ID="your-id"
 ```
 
-Default uses Rick's keys if not set.
+Defaults to Rick's keys if not set.
+
+## OpenClaw Integration
+
+Copy skill:
+```bash
+cp -r skills/memos /home/google/clawd/skills/
+```
+
+## Notes
+
+- Memories are stored in MemOS cloud
+- Search returns facts + preferences
+- Verify memories with Four-Step Verdict before use

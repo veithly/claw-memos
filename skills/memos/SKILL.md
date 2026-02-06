@@ -1,7 +1,7 @@
 ---
 name: memos
 description: |
-  MemOS long-term memory for OpenClaw. Use scripts/remember to store, scripts/recall to search.
+  MemOS long-term memory. Use scripts/remember to store, scripts/recall to search.
   
   Triggers: "remember this", "what do you remember", "store memory", "search memory"
 ---
@@ -24,8 +24,8 @@ Store and recall memories with simple scripts.
 
 | Script | Usage |
 |--------|-------|
-| `scripts/remember` | Store content: `./remember "remember this"` |
-| `scripts/recall` | Search memories: `./recall "query"` |
+| `scripts/remember` | Store: `./remember "content"` |
+| `scripts/recall` | Search: `./recall "query"` |
 | `scripts/memos_api.py` | Full Python API |
 
 ## Environment
@@ -35,8 +35,6 @@ export MEMOS_API_KEY="your-key"
 export MEMOS_USER_ID="your-id"
 ```
 
-Default: Uses Rick's keys if not set.
-
 ## Response
 
 - `memory_detail_list`: Factual memories
@@ -44,7 +42,7 @@ Default: Uses Rick's keys if not set.
 
 ## Safety
 
-Verify memories before use:
+Verify memories with Four-Step Verdict:
 1. Source (user vs AI)
 2. Attribution (user vs third party)
 3. Relevance (direct help)
