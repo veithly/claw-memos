@@ -1,8 +1,8 @@
 # 🧠 claw-memos
 
-**可以直接将整个 repo 丢给 OpenClaw 安装！**
-
 MemOS long-term memory for OpenClaw.
+
+**You can directly throw the entire repo to OpenClaw for installation!**
 
 ## Install
 
